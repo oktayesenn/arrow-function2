@@ -35,13 +35,23 @@ function calculateTotal(items) {
     return total;
 }
 // Convert to arrow function:
-
+const calculateTotal = items => {
+    let total = 0;
+    for (let i = 0; i < items.length; i++) {
+        total += items[i];
+    }
+    return total;
+}
 
 // Problem 4
 function filterEvenNumbers(numbers) {
     return numbers.filter(function(num) {
         return num % 2 === 0;
     });
+}
+
+const filterEvenNumbers = numbers => {
+    return numbers.filter(num => num % 2 === 0);
 }
 // Convert to arrow function (convert both outer and inner functions):
 
@@ -53,6 +63,11 @@ function mapToSquares(arr) {
     });
 }
 // Convert to arrow function (convert both outer and inner functions):
+const mapToSquares = arr => arr.map(x => x * x);
+
+
+
+
 
 
 // Problem 6
@@ -66,6 +81,18 @@ function findLongestWord(words) {
     return longest;
 }
 // Convert to arrow function (convert both outer and inner functions):
+const findLongestWord = words => {
+    let longest = "";
+    words.forEach(word => {
+        if (word.length > longest.length) {
+            longest = word;
+        }
+    });
+    return longest;
+}
+
+
+
 
 
 // Problem 7
@@ -75,7 +102,9 @@ function sumArray(numbers) {
     }, 0);
 }
 // Convert to arrow function (convert both outer and inner functions):
-
+const sumArray = numbers => {
+    return numbers.reduce((acc, num) => acc + num, 0);
+}
 
 // Problem 8
 function getInitials(firstName, lastName) {
